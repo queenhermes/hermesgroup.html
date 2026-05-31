@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermès - Profil Kelompok & AI Assistant</title>
+    <!-- Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk tipografi elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hermes-orange': '#f27c1a', /* Warna khas oranye Hermes */
+                        'hermes-dark': '#2c1e16',
+                        'hermes-cream': '#faf5f0',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f27c1a; /* Latar belakang disesuaikan dengan gambar utama */
+            background-image: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%23e86c0c" fill-opacity="0.2" fill-rule="evenodd"%3E%3Ccircle cx="3" cy="3" r="3"/%3E%3Ccircle cx="13" cy="13" r="3"/%3E%3C/g%3E%3C/svg%3E');
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Animasi kilau mewah untuk tombol AI */
+        @keyframes shine {
+            0% { background-position: -200% &&; }
+            100% { background-position: 200% &&; }
+        }
+        .btn-shine {
+            background: linear-gradient(120deg, #f27c1a 30%, #ffbe85 50%, #f27c1a 70%);
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+    </style>
+</head>
+<body class="text-hermes-dark font-sans antialiased">
+
+    <!-- Navigasi -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-md border-b-4 border-hermes-orange transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <h1 class="font-serif text-3xl font-bold tracking-widest text-hermes-orange uppercase">Hermès</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#halaman-pertama" class="font-serif text-lg text-hermes-dark hover:text-hermes-orange transition-colors">Page Principale</a>
+                    <a href="#ai-assistant" class="font-serif text-lg text-hermes-dark hover:text-hermes-orange
+transition-colors">Hermès History</a>
+                    <a href="#ai-assistant" class="font-serif text-lg text-hermes-dark hover:text-hermes-orange 
+transition-colors">✨ Hermès AI</a>
+                    <a href="#halaman-kedua" class="font-serif text-lg text-hermes-dark hover:text-hermes-orange transition-colors">Profile Hermès Group</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Halaman Pertama: Infografis Utama -->
+    <main>
+        <section id="halaman-pertama" class="pt-24 pb-12 min-h-screen flex items-center justify-center">
+            <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-transparent rounded-xl overflow-hidden shadow-2xl">
+                    <!-- Menggunakan nama file gambar pertama yang diunggah -->
+                    <img src="HERMESX.jpg" 
+                         alt="Infografis Sejarah Hermes" 
+                         class="w-full h-auto object-cover border-4 border-white/20">
+                </div>
+            </div>
+        </section>
+
+        <!-- Garis Pemisah Elegan -->
+        <div class="flex justify-center items-center py-4">
+            <div class="w-24 h-px bg-white/50"></div>
+            <div class="mx-4 font-serif text-white/80 text-xl">H</div>
+            <div class="w-24 h-px bg-white/50"></div>
+        </div>
+
+ <!-- Halaman Pertama: Infografis Utama -->
+    <main>
+        <section id="halaman-pertama" class="pt-24 pb-12 min-h-screen flex items-center justify-center">
+            <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-transparent rounded-xl overflow-hidden shadow-2xl">
+                    <!-- Menggunakan nama file gambar pertama yang diunggah -->
+                    <img src="HERMESHYSTORY.jpg" 
+                         alt="Infografis Sejarah Hermes" 
+                         class="w-full h-auto object-cover border-4 border-white/20">
+                </div>
+            </div>
+        </section>
+
+        <!-- Garis Pemisah Elegan -->
+        <div class="flex justify-center items-center py-4">
+            <div class="w-24 h-px bg-white/50"></div>
+            <div class="mx-4 font-serif text-white/80 text-xl">H</div>
+            <div class="w-24 h-px bg-white/50"></div>
+        </div>
+
+
+        <!-- INTEGRASI GEMINI API: Hermès AI Luxury Assistant -->
+        <section id="ai-assistant" class="py-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="bg-white rounded-2xl shadow-2xl border-4 border-amber-100 overflow-hidden">
+                    <!-- Header AI Box -->
+                    <div class="bg-hermes-dark p-6 text-center border-b-4 border-hermes-orange relative">
+                        <div class="absolute top-4 right-4 flex space-x-1">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        </div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-bold text-white tracking-wide">
+                            ✨ HERMÈS AI LUXURY ASSISTANT ✨
+                        </h3>
+                        <p class="text-amber-100/80 text-xs md:text-sm mt-1 font-serif italic">
+                            Konsultan Gaya, Sejarah & Perawatan Eksklusif Bertenaga Kecerdasan Buatan Gemini
+                        </p>
+                    </div>
+
+                    <!-- Body AI Box -->
+                    <div class="p-6 space-y-6 bg-hermes-cream">
+                        <!-- Sambutan Awal -->
+                        <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm flex items-start space-x-3">
+                            <div class="bg-hermes-orange/10 p-2 rounded-lg text-hermes-orange font-bold text-lg">
+                                🍊
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-hermes-dark font-serif">Hermès Concierge</h4>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    "Selamat datang di salon eksklusif virtual kami. Saya siap membantu Anda memahami lebih dalam mengenai keanggunan warisan Hermès, memberikan tips perawatan tas kulit pusaka Anda, hingga memformulasikan moto gaya personal Anda."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Rekomendasi Pertanyaan Cepat (Quick Prompt Buttons) -->
+                        <div>
+                            <p class="text-xs font-semibold text-hermes-dark uppercase tracking-wider mb-2">Pilih Rekomendasi Konsultasi:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <button onclick="quickConsult('Ceritakan sejarah singkat pembuatan tas Birkin yang ikonik.')" 
+                                        class="text-left text-xs bg-white hover:bg-amber-50 p-2.5 rounded-lg border border-gray-200 hover:border-hermes-orange transition-all duration-200 text-gray-700 flex items-center space-x-2">
+                                    <span>👜</span>
+                                    <span>Asal Usul Tas Birkin</span>
+                                </button>
+                                <button onclick="quickConsult('Bagaimana cara terbaik merawat tas kulit Hermès agar tetap awet dan tidak berjamur?')" 
+                                        class="text-left text-xs bg-white hover:bg-amber-50 p-2.5 rounded-lg border border-gray-200 hover:border-hermes-orange transition-all duration-200 text-gray-700 flex items-center space-x-2">
+                                    <span>✨</span>
+                                    <span>Perawatan Kulit Premium</span>
+                                </button>
+                                <button onclick="quickConsult('Berikan tips padu padan (styling) tas Hermès Kelly putih untuk acara formal malam hari.')" 
+                                        class="text-left text-xs bg-white hover:bg-amber-50 p-2.5 rounded-lg border border-gray-200 hover:border-hermes-orange transition-all duration-200 text-gray-700 flex items-center space-x-2">
+                                    <span>👗</span>
+                                    <span>Rekomendasi Gaya (Styling)</span>
+                                </button>
+                                <button onclick="openSloganGenerator()" 
+                                        class="text-left text-xs bg-white hover:bg-amber-50 p-2.5 rounded-lg border border-gray-200 hover:border-hermes-orange transition-all duration-200 text-gray-700 flex items-center space-x-2">
+                                    <span>✍️</span>
+                                    <span>Buat Slogan Gaya Personalisasi</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bagian Kustom Slogan Creator (Akan muncul jika diklik) -->
+                        <div id="slogan-generator" class="hidden bg-orange-50 p-4 rounded-xl border border-hermes-orange/30 space-y-3">
+                            <h5 class="text-xs font-bold text-hermes-orange uppercase tracking-wider">✨ Kreator Slogan Hermès Personalisasi</h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">Nama Anda:</label>
+                                    <input type="text" id="user-name" placeholder="Contoh: Eka" class="w-full text-sm p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-1 focus:ring-hermes-orange">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">Gaya Busana Favorit Anda:</label>
+                                    <select id="user-style" class="w-full text-sm p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-1 focus:ring-hermes-orange bg-white">
+                                        <option value="Klasik & Minimalis (Elegant Luxury)">Klasik & Minimalis (Elegant Luxury)</option>
+                                        <option value="Modern & Berani (Bold Contemporary)">Modern & Berani (Bold Contemporary)</option>
+                                        <option value="Santai & Feminin (Chic Casual)">Santai & Feminin (Chic Casual)</option>
+                                        <option value="Gaya Jalanan Mewah (Luxury Streetwear)">Gaya Jalanan Mewah (Luxury Streetwear)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button onclick="generatePersonalSlogan()" class="w-full text-xs font-serif font-bold text-white bg-hermes-orange hover:bg-hermes-orange/95 py-2 rounded-lg transition-colors">
+                                ✨ Formulasikan Slogan Saya ✨
+                            </button>
+                        </div>
+
+                        <!-- Form Chat Utama -->
+                        <div class="space-y-2">
+                            <label for="user-prompt" class="block text-xs font-bold text-hermes-dark uppercase tracking-wider">Ajukan Pertanyaan Kustom Anda:</label>
+                            <div class="flex space-x-2">
+                                <input type="text" id="user-prompt" placeholder="Tanyakan apa saja tentang mode, tas, atau sejarah Hermès..." 
+                                       class="flex-1 p-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-hermes-orange bg-white">
+                                <button onclick="sendCustomPrompt()" class="btn-shine text-white font-bold px-5 py-3 rounded-xl shadow-md font-serif text-sm transition-all duration-300 hover:scale-105">
+                                    ✨ Tanyakan ✨
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Status Loading -->
+                        <div id="ai-loading" class="hidden flex items-center justify-center py-6 space-x-3 text-hermes-orange">
+                            <svg class="animate-spin h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span class="text-sm font-serif italic font-semibold">Asisten Virtual sedang merumuskan jawaban mewah...</span>
+                        </div>
+
+                        <!-- Tampilan Hasil/Jawaban AI -->
+                        <div id="ai-response-container" class="hidden">
+                            <div class="bg-amber-50/50 rounded-xl p-5 border border-amber-200 space-y-2">
+                                <div class="flex justify-between items-center pb-2 border-b border-amber-200">
+                                    <span class="text-xs font-serif font-bold text-hermes-orange tracking-wider uppercase">✨ Jawaban Hermès AI</span>
+                                    <button onclick="clearResponse()" class="text-xs text-gray-400 hover:text-gray-600">Hapus</button>
+                                </div>
+                                <div id="ai-response-text" class="text-sm leading-relaxed text-gray-800 prose prose-sm max-w-none">
+                                    <!-- Hasil AI akan disisipkan di sini -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Modal Box untuk pesan error (Menghindari browser Alert) -->
+        <div id="custom-alert" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+            <div class="bg-white rounded-2xl max-w-md w-full border-4 border-hermes-orange shadow-2xl overflow-hidden animate-scale-up">
+                <div class="bg-hermes-dark p-4 text-white text-center">
+                    <h4 class="font-serif font-bold text-lg text-hermes-orange">Pemberitahuan Sistem</h4>
+                </div>
+                <div class="p-6 text-center space-y-4">
+                    <p id="alert-message" class="text-gray-700 text-sm"></p>
+                    <button onclick="closeAlert()" class="bg-hermes-orange text-white text-xs font-bold py-2 px-6 rounded-lg hover:bg-opacity-90 transition-all">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Garis Pemisah Elegan -->
+        <div class="flex justify-center items-center py-4">
+            <div class="w-24 h-px bg-white/50"></div>
+            <div class="mx-4 font-serif text-white/80 text-xl">H</div>
+            <div class="w-24 h-px bg-white/50"></div>
+        </div>
+
+        <!-- Halaman Kedua: Profil Anggota Kelompok -->
+        <section id="halaman-kedua" class="py-16 min-h-screen">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
+                        PROFILE HermèS GROUP
+                    </h2>
+                    <p class="text-white/90 font-serif text-lg italic max-w-2xl mx-auto">
+                        Mengenal lebih dekat para anggota di balik presentasi bernuansa klasik dan elegan ini.
+                    </p>
+                </div>
+
+                <!-- Grid Kartu Profil (Sesuai urutan gambar) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                    
+                    <!-- Anggota 1: Jeon Eni -->
+                    <div class="card-hover relative bg-white/10 rounded-2xl p-2 backdrop-blur-sm border border-white/20">
+                        <img src="ENI.jpg" 
+                             alt="Profil Jeon Eni" 
+                             class="w-full h-auto rounded-xl shadow-lg">
+                    </div>
+
+                    <!-- Anggota 2: Eka Zhang -->
+                    <div class="card-hover relative bg-white/10 rounded-2xl p-2 backdrop-blur-sm border border-white/20">
+                        <img src="EKA.jpg" 
+                             alt="Profil Eka Zhang" 
+                             class="w-full h-auto rounded-xl shadow-lg">
+                    </div>
+
+                    <!-- Anggota 3: SyeSye Restin -->
+                    <div class="card-hover relative bg-white/10 rounded-2xl p-2 backdrop-blur-sm border border-white/20">
+                        <img src="RESTIN.jpg" 
+                             alt="Profil SyeSye Restin" 
+                             class="w-full h-auto rounded-xl shadow-lg">
+                    </div>
+
+                    <!-- Anggota 4: Shin Arumi -->
+                    <div class="card-hover relative bg-white/10 rounded-2xl p-2 backdrop-blur-sm border border-white/20">
+                        <img src="ARUMI.jpg" 
+                             alt="Profil Shin Arumi" 
+                             class="w-full h-auto rounded-xl shadow-lg">
+                    </div>
+
+                    <!-- Anggota 5: Moon Ti-Ara -->
+                    <div class="card-hover relative bg-white/10 rounded-2xl p-2 backdrop-blur-sm border border-white/20">
+                        <img src="TIARA.jpg" 
+                             alt="Profil Moon Ti-Ara" 
+                             class="w-full h-auto rounded-xl shadow-lg">
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-hermes-dark text-white py-8 text-center mt-12 border-t border-white/10">
+        <p class="font-serif tracking-widest text-sm opacity-80">
+            &copy; 2026 HERMÈS THEME PRESENTATION. ALL RIGHTS RESERVED.
+        </p>
+    </footer>
+
+    <!-- Script Integrasi Gemini API -->
+    <script>
+        // Konfigurasi Gemini API
+        const apiKey = ""; // Kunci otomatis dikonfigurasi saat runtime
+        const modelName = "gemini-2.5-flash-preview-09-2025";
+        const systemInstruction = `Anda adalah Asisten Virtual Mewah Hermès (Hermès Luxury AI Assistant). Jawablah semua pertanyaan dalam Bahasa Indonesia yang sangat sopan, elegan, berkelas, bernada puitis dan memiliki pengetahuan mendalam mengenai industri mode kelas atas, sejarah panjang Hermès, kualitas bahan kulit (leather craftsmanship), tips perawatan barang mewah, serta seni gaya busana (haute couture). Buat jawaban Anda ringkas, anggun, informatif, dan dipisahkan dengan paragraf yang rapi.`;
+
+        // Fungsi Penanganan Custom Modal Dialog/Alert
+        function showAlert(msg) {
+            document.getElementById('alert-message').innerText = msg;
+            document.getElementById('custom-alert').classList.remove('hidden');
+        }
+
+        function closeAlert() {
+            document.getElementById('custom-alert').classList.add('hidden');
+        }
+
+        // Panggil Model Gemini dengan Metode Exponential Backoff (Maksimal 5 Kali Percobaan)
+        async function fetchGeminiResponse(promptText) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            let retryDelay = 1000; // Mulai dari 1 detik
+            const maxRetries = 5;
+
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (generatedText) {
+                            return generatedText;
+                        }
+                    }
+                } catch (error) {
+                    // Berjalan senyap tanpa logs sesuai aturan integrasi
+                }
+
+                // Menunggu delay sebelum mencoba kembali (exponential backoff: 1s, 2s, 4s, 8s, 16s)
+                await new Promise(resolve => setTimeout(resolve, retryDelay));
+                retryDelay *= 2;
+            }
+
+            throw new Error("Sistem tidak dapat terhubung dengan server asisten virtual mewah saat ini. Silakan coba kembali beberapa saat lagi.");
+        }
+
+        // Jalankan Prompt Ke AI
+        async function runPrompt(promptText) {
+            const loader = document.getElementById('ai-loading');
+            const responseContainer = document.getElementById('ai-response-container');
+            const responseText = document.getElementById('ai-response-text');
+
+            loader.classList.remove('hidden');
+            responseContainer.classList.add('hidden');
+
+            try {
+                const answer = await fetchGeminiResponse(promptText);
+                
+                // Konversi teks sederhana ke baris baru untuk keterbacaan
+                const formattedAnswer = answer.replace(/\n/g, '<br>');
+                responseText.innerHTML = formattedAnswer;
+                responseContainer.classList.remove('hidden');
+            } catch (err) {
+                showAlert(err.message || "Terjadi kesalahan koneksi sistem.");
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        // Tombol Konsultasi Cepat
+        function quickConsult(prompt) {
+            document.getElementById('slogan-generator').classList.add('hidden');
+            runPrompt(prompt);
+        }
+
+        // Kirim Pertanyaan Bebas/Kustom
+        function sendCustomPrompt() {
+            const inputField = document.getElementById('user-prompt');
+            const text = inputField.value.trim();
+
+            if (!text) {
+                showAlert("Harap masukkan pertanyaan Anda terlebih dahulu ke dalam kotak input.");
+                return;
+            }
+
+            document.getElementById('slogan-generator').classList.add('hidden');
+            runPrompt(text);
+        }
+
+        // Buka Panel Pembuat Slogan
+        function openSloganGenerator() {
+            document.getElementById('slogan-generator').classList.remove('hidden');
+            document.getElementById('ai-response-container').classList.add('hidden');
+        }
+
+        // Proses Pembuatan Slogan Gaya Personalisasi
+        function generatePersonalSlogan() {
+            const name = document.getElementById('user-name').value.trim();
+            const style = document.getElementById('user-style').value;
+
+            if (!name) {
+                showAlert("Harap tuliskan nama Anda sebelum memformulasikan slogan gaya!");
+                return;
+            }
+
+            const customPrompt = `Buatkan slogan gaya personal mewah dan eksklusif untuk seseorang bernama "${name}" yang menyukai gaya busana "${style}". Desain slogan tersebut harus bernuansa tinggi seperti kutipan desainer legendaris Hermès, puitis, mengedepankan kualitas otentik, dan ditambahkan penjelasan makna singkat di baliknya secara anggun.`;
+            runPrompt(customPrompt);
+        }
+
+        // Kosongkan Layar Tampilan Respons
+        function clearResponse() {
+            document.getElementById('ai-response-container').classList.add('hidden');
+            document.getElementById('ai-response-text').innerHTML = "";
+        }
+    </script>
+</body>
+</html>
